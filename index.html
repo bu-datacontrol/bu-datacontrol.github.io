@@ -52,7 +52,7 @@ h2{font-size:clamp(26px,3vw,36px);margin:8px 0 10px;letter-spacing:-.3px}
 .paso p{margin:0 0 10px;font-size:13.3px;color:var(--suave)}
 .paso small{font-size:11.5px;color:#7f9bc0}
 .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-@media(min-width:1300px){.grilla{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1100px){.grilla{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{background:var(--panel);border:1px solid var(--borde);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s, border-color .2s, box-shadow .2s}
 .card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.45);box-shadow:0 18px 40px rgba(2,8,23,.6)}
 .card .img{aspect-ratio:16/10;background:#0b1a30 center/cover no-repeat;border-bottom:1px solid var(--borde);position:relative}
@@ -108,7 +108,7 @@ body.banner .sub-banner{display:block!important;color:#c4d3ea;font-size:17px;tex
     <div class="chips"><span class="chip">Power BI · DAX</span><span class="chip">SQL Server</span><span class="chip">Python</span><span class="chip">Google Cloud</span><span class="chip">Forecasting</span><span class="chip">Machine learning</span><span class="chip">IA generativa</span></div>
     <div class="ctas"><a class="btn pri" href="#proyectos">Ver proyectos →</a><a class="btn sec" href="https://github.com/bu-datacontrol">GitHub</a></div>
     <div class="cifras">
-      <div><b>8</b><span>proyectos con demo en vivo</span></div>
+      <div><b>9</b><span>proyectos con demo en vivo</span></div>
       <div><b>20 → 3 días</b><span>análisis presupuesto vs. real automatizado</span></div>
       <div><b>12 años</b><span>en control de gestión y BI</span></div>
     </div>
@@ -133,7 +133,7 @@ body.banner .sub-banner{display:block!important;color:#c4d3ea;font-size:17px;tex
 
 <section class="bloque" id="proyectos">
   <div class="titulo">Proyectos</div>
-  <h2>8 proyectos, todos con demo en vivo</h2>
+  <h2>9 proyectos, todos con demo en vivo</h2>
   <p class="intro">Cada proyecto parte de una pregunta de negocio y termina en una herramienta que se puede usar. El código, los datos y la metodología están en GitHub.</p>
   <div class="grilla" id="grilla"></div>
 </section>
@@ -171,6 +171,9 @@ const PROYECTOS = [
   {repo:"etl-python-sqlserver-dashboard", img:"etl_python", tag:"Ingeniería de datos", t:"ETL con Python: de SQL Server al tablero",
    d:"Ingesta incremental desde SQL Server con Python en un clic, repositorio local y tablero gerencial con pestañas que se actualiza con un botón.",
    m:[["1 clic","de SQL Server al tablero"],["Incremental","solo carga lo nuevo"]], s:["Python","SQL Server","SQLite","HTML"]},
+  {repo:"adf-sqlserver-dw-incremental", img:"adf", tag:"Ingeniería de datos", t:"Pipeline incremental con Azure Data Factory",
+   d:"ADF orquesta un DW en SQL Server local con carga por marca de agua y log de cada ejecución; tablero gerencial de ventas y margen sobre el DW.",
+   m:[["0 filas","leídas si no hay cambios"],["6 / 6","actividades OK en ADF"]], s:["Azure Data Factory","SQL Server","T-SQL","Power BI"]},
   {repo:"forecast-sarimax-palancas", img:"sarimax", tag:"Forecasting", t:"Forecast SARIMAX y palancas de negocio",
    d:"Mide cuánto mueve la venta cada palanca (marketing, promoción, precio) y simula el plan comercial con su probabilidad de cumplir la meta.",
    m:[["MAPE 1,9 %","vs. 4,5 % sin palancas"],["1.000","simulaciones Monte Carlo"]], s:["Python","statsmodels"]},
@@ -190,7 +193,7 @@ document.getElementById("grilla").innerHTML = PROYECTOS.map(p => `
     <div class="cuerpo"><h3>${p.t}</h3><p>${p.d}</p>
       <div class="metricas">${p.m.map(([a,b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("")}</div>
       <div class="stack">${p.s.map(x => `<span>${x}</span>`).join("")}</div>
-      <div class="acciones"><a class="demo" href="${PG}/${p.repo}/">Ver demo</a><a class="cod" href="${GH}/${p.repo}">Código</a></div>
+      <div class="acciones"><a class="demo" href="${PG}/${p.repo}/">${p.btn||"Ver demo"}</a><a class="cod" href="${GH}/${p.repo}">Código</a></div>
     </div>
   </article>`).join("");
 </script>
