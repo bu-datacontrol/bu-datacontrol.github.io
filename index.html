@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Portafolio · Control de Gestión, Business Intelligence y Automatización con IA</title>
+<meta name="description" content="Portafolio de proyectos: control de gestión, forecasting, ingeniería de datos, machine learning y minería de procesos, con demos en vivo.">
+<style>
+:root{--fondo:#060d1a;--fondo2:#0a1628;--panel:#0d1b31;--borde:rgba(125,211,252,.16);--txt:#e6eefb;--suave:#9fb2cc;--cian:#38bdf8;--azul:#2563eb;--dorado:#d4b06a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--txt);font:15px/1.55 'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.nav{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;background:linear-gradient(#060d1aee,#060d1a00)}
+.marca{font-weight:700;letter-spacing:.5px;font-size:15px;text-decoration:none}
+.marca span{color:var(--cian)}
+.nav nav{display:flex;gap:22px;font-size:13.5px}
+.nav nav a{text-decoration:none;color:var(--suave)}.nav nav a:hover{color:var(--txt)}
+/* ── portada ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;
+  background:radial-gradient(1200px 600px at 70% 45%,#0f2a52 0%,#08152a 45%,var(--fondo) 75%)}
+#escena{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,13,26,.92) 0%,rgba(6,13,26,.7) 30%,rgba(6,13,26,0) 58%)}
+.hero-txt{position:relative;z-index:2;max-width:600px;padding:96px 28px 70px 6vw}
+.kicker{font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--cian);font-weight:600}
+h1{font-size:clamp(32px,4vw,52px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.5px;text-shadow:0 2px 30px #060d1a}
+h1 em{font-style:normal;background:linear-gradient(90deg,#7dd3fc,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-txt p{font-size:17px;color:#c4d3ea;margin:0 0 24px;text-shadow:0 1px 14px #060d1a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--borde);background:rgba(13,27,49,.7);color:#cfe0f5}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:14.5px;text-decoration:none;transition:transform .15s, box-shadow .15s}
+.btn.pri{background:linear-gradient(90deg,#0ea5e9,#2563eb);color:#fff;box-shadow:0 8px 30px rgba(37,99,235,.35)}
+.btn.sec{border:1px solid var(--borde);background:rgba(13,27,49,.7)}
+.btn:hover{transform:translateY(-2px)}
+.cifras{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px;width:max-content;max-width:calc(100vw - 50px)}
+.cifras div b{display:block;font-size:24px;color:#fff}
+.cifras div span{font-size:12.5px;color:var(--suave)}
+.nota-escena{position:absolute;right:20px;bottom:14px;z-index:2;font-size:11px;color:#6f86a6}
+.bajar{position:absolute;left:50%;bottom:22px;z-index:2;transform:translateX(-50%);font-size:12px;color:var(--suave);text-decoration:none;letter-spacing:1px}
+/* ── secciones ── */
+section.bloque{padding:90px 6vw;max-width:1400px;margin:0 auto}
+.titulo{font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--cian);font-weight:600}
+h2{font-size:clamp(26px,3vw,36px);margin:8px 0 10px;letter-spacing:-.3px}
+.intro{color:var(--suave);max-width:760px;margin:0 0 38px}
+.flujo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+.flujo::before{content:"";position:absolute;top:31px;left:6%;right:6%;height:2px;background:linear-gradient(90deg,var(--cian),var(--azul),var(--dorado));opacity:.55}
+.paso{position:relative;background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:16px 16px 18px}
+.paso .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:#0b2546;border:1px solid var(--cian);color:var(--cian);margin-bottom:12px;position:relative;z-index:1}
+.paso h3{margin:0 0 6px;font-size:15.5px}
+.paso p{margin:0 0 10px;font-size:13.3px;color:var(--suave)}
+.paso small{font-size:11.5px;color:#7f9bc0}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+@media(min-width:1300px){.grilla{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:var(--panel);border:1px solid var(--borde);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s, border-color .2s, box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.45);box-shadow:0 18px 40px rgba(2,8,23,.6)}
+.card .img{aspect-ratio:16/10;background:#0b1a30 center/cover no-repeat;border-bottom:1px solid var(--borde);position:relative}
+.card .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(13,27,49,.85))}
+.card .tag{position:absolute;left:14px;top:14px;z-index:1;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:4px 9px;border-radius:6px;background:rgba(6,13,26,.82);color:var(--cian);border:1px solid var(--borde)}
+.card .cuerpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{margin:0;font-size:17px}
+.card p{margin:0;font-size:13.5px;color:var(--suave)}
+.metricas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.metricas div{background:#0a1628;border:1px solid var(--borde);border-radius:9px;padding:8px 10px}
+.metricas b{display:block;font-size:15px;color:#fff}
+.metricas span{font-size:11.5px;color:var(--suave)}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font-size:11.5px;padding:3px 8px;border-radius:6px;background:#0a1628;color:#b8cbe4;border:1px solid var(--borde)}
+.acciones{display:flex;gap:10px;margin-top:auto;padding-top:4px}
+.acciones a{flex:1;text-align:center;padding:9px 10px;border-radius:9px;font-size:13.5px;font-weight:600;text-decoration:none}
+.acciones .demo{background:linear-gradient(90deg,#0ea5e9,#2563eb);color:#fff}
+.acciones .cod{border:1px solid var(--borde)}
+.herr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.herr div{background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:16px}
+.herr h3{margin:0 0 10px;font-size:14px;color:var(--cian)}
+.herr ul{margin:0;padding:0;list-style:none;font-size:13.3px;color:#c9d7ea;display:grid;gap:5px}
+footer{border-top:1px solid var(--borde);padding:28px 6vw;color:#7f93b0;font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--cian)}
+.sin-webgl .hero{background:radial-gradient(900px 500px at 70% 45%,#123a70 0%,#08152a 55%,var(--fondo) 80%)}
+@media(max-width:1100px){.flujo,.herr{grid-template-columns:1fr 1fr}.flujo::before{display:none}}
+@media(max-width:700px){.hero::after{background:linear-gradient(180deg,rgba(6,13,26,.55),rgba(6,13,26,.85))}.nav nav{display:none}.hero-txt{padding:100px 22px 120px}.flujo,.herr{grid-template-columns:1fr}.cifras{gap:18px}#escena{opacity:.55}.nota-escena{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
+/* ── modo banner (para generar el GIF del perfil) ── */
+body.banner{width:1280px;height:400px;overflow:hidden}
+body.banner .nav,body.banner main,body.banner footer,body.banner .bajar,body.banner .nota-escena,body.banner .chips,body.banner .ctas,body.banner .cifras,body.banner .hero-txt p{display:none}
+body.banner .hero{min-height:400px;height:400px}
+body.banner .hero::after{background:linear-gradient(90deg,rgba(6,13,26,.9) 0%,rgba(6,13,26,.6) 35%,rgba(6,13,26,0) 60%)}
+body.banner .hero-txt{padding:0 0 0 64px;max-width:600px}
+body.banner h1{font-size:44px;margin:10px 0 10px}
+body.banner .sub-banner{display:block!important;color:#c4d3ea;font-size:17px;text-shadow:0 1px 14px #060d1a}
+</style>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/addons/"}}</script>
+</head>
+<body>
+<header class="nav">
+  <a class="marca" href="#inicio">bu<span>·</span>datacontrol</a>
+  <nav><a href="#aporte">Del dato a la decisión</a><a href="#proyectos">Proyectos</a><a href="#herramientas">Herramientas</a><a href="https://github.com/bu-datacontrol">GitHub</a></nav>
+</header>
+
+<div class="hero" id="inicio">
+  <canvas id="escena" aria-hidden="true"></canvas>
+  <div class="hero-txt">
+    <div class="kicker">Control de Gestión · Business Intelligence · Automatización con IA</div>
+    <h1>De los estados financieros a <em>soluciones que deciden</em>.</h1>
+    <span class="sub-banner" style="display:none">Finanzas · Datos · Tecnología — 8 proyectos con demo en vivo</span>
+    <p>12 años en control de gestión, análisis financiero y BI. Conecto finanzas, datos y tecnología: del EEFF al modelo de datos, del dashboard al modelo predictivo, y de ahí a la automatización que lo pone en operación.</p>
+    <div class="chips"><span class="chip">Power BI · DAX</span><span class="chip">SQL Server</span><span class="chip">Python</span><span class="chip">Google Cloud</span><span class="chip">Forecasting</span><span class="chip">Machine learning</span><span class="chip">IA generativa</span></div>
+    <div class="ctas"><a class="btn pri" href="#proyectos">Ver proyectos →</a><a class="btn sec" href="https://github.com/bu-datacontrol">GitHub</a></div>
+    <div class="cifras">
+      <div><b>8</b><span>proyectos con demo en vivo</span></div>
+      <div><b>20 → 3 días</b><span>análisis presupuesto vs. real automatizado</span></div>
+      <div><b>12 años</b><span>en control de gestión y BI</span></div>
+    </div>
+  </div>
+  <div class="nota-escena">Escena 3D generada con las ventas trimestrales del proyecto SARIMAX y su forecast 2025 (uso ilustrativo)</div>
+  <a class="bajar" href="#aporte">▼ DESLIZA</a>
+</div>
+
+<main>
+<section class="bloque" id="aporte">
+  <div class="titulo">Del dato a la decisión</div>
+  <h2>Acompaño el dato de punta a punta</h2>
+  <p class="intro">La mayoría de los equipos tiene a alguien que entiende el negocio y a alguien que entiende los datos. Mi aporte es unir ambas mitades en una misma cadena de valor.</p>
+  <div class="flujo">
+    <div class="paso"><div class="num">1</div><h3>Entiendo el negocio desde los números</h3><p>EEFF, control presupuestario, real vs. presupuesto, rolling forecast, rentabilidad y EBITDA: dónde está la brecha que importa.</p><small>Informe de directorio · Rolling Forecast</small></div>
+    <div class="paso"><div class="num">2</div><h3>Ordeno los datos para que sean confiables</h3><p>ETL/ELT con SQL Server, SSIS, Azure Data Factory y BigQuery, modelos en estrella y controles de cuadratura.</p><small>Pipeline ELT en Google Cloud</small></div>
+    <div class="paso"><div class="num">3</div><h3>Hago visible el desempeño</h3><p>Dashboards ejecutivos en Power BI (DAX, Power Query) y HTML interactivo, pensados para decidir y no solo para revisar.</p><small>Todos los proyectos</small></div>
+    <div class="paso"><div class="num">4</div><h3>Explico el porqué y anticipo lo que viene</h3><p>Modelos en Python: forecasting con SARIMAX y Prophet, machine learning y minería de procesos para encontrar causas y medir palancas.</p><small>SARIMAX · Prophet · ML · Process Mining</small></div>
+    <div class="paso"><div class="num">5</div><h3>Convierto el hallazgo en solución</h3><p>Automatizo reportes, cierres y validaciones con Python e IA generativa, y rediseño procesos con BPM.</p><small>Análisis presupuesto vs. real: de 20 a 3 días</small></div>
+  </div>
+</section>
+
+<section class="bloque" id="proyectos">
+  <div class="titulo">Proyectos</div>
+  <h2>8 proyectos, todos con demo en vivo</h2>
+  <p class="intro">Cada proyecto parte de una pregunta de negocio y termina en una herramienta que se puede usar. El código, los datos y la metodología están en GitHub.</p>
+  <div class="grilla" id="grilla"></div>
+</section>
+
+<section class="bloque" id="herramientas">
+  <div class="titulo">Herramientas</div>
+  <h2>Stack de trabajo</h2>
+  <div class="herr">
+    <div><h3>Finanzas y gestión</h3><ul><li>EEFF y análisis financiero</li><li>Presupuesto y rolling forecast</li><li>Rentabilidad y EBITDA</li><li>KPI, OKR y Balanced Scorecard</li><li>BPM y mejora continua</li></ul></div>
+    <div><h3>Datos</h3><ul><li>SQL Server (T-SQL)</li><li>SSIS · Azure Data Factory</li><li>Google BigQuery · Dataform</li><li>Modelo estrella</li><li>Cargas incrementales (MERGE)</li></ul></div>
+    <div><h3>Visualización</h3><ul><li>Power BI (DAX, Power Query)</li><li>Dashboards HTML interactivos</li><li>Excel avanzado</li><li>Informes PDF automatizados</li></ul></div>
+    <div><h3>Analítica</h3><ul><li>Python · pandas</li><li>statsmodels (SARIMAX) · Prophet</li><li>scikit-learn</li><li>PM4Py (process mining)</li><li>Monte Carlo · Crystal Ball</li></ul></div>
+    <div><h3>Automatización e IA</h3><ul><li>Pipelines en Python</li><li>IA generativa (Claude, ChatGPT, Gemini)</li><li>Agentes y skills para reportería</li><li>Power BI con IA (MCP)</li><li>Scrum · Management 3.0</li></ul></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Todos los proyectos usan datos sintéticos o bases públicas de ejemplo.</span>
+  <span><a href="https://github.com/bu-datacontrol">github.com/bu-datacontrol</a></span>
+</footer>
+
+<script>
+const GH = "https://github.com/bu-datacontrol", PG = "https://bu-datacontrol.github.io";
+const PROYECTOS = [
+  {repo:"informe-financiero-directorio", img:"informe", tag:"Control de Gestión", t:"Informe Financiero de Directorio",
+   d:"El cierre mensual en un comando: valida los EEFF real vs. presupuesto, controla la cuadratura y genera el dashboard y el PDF de gerencia.",
+   m:[["24 cierres","mensuales procesados"],["HTML + PDF","por período, con control de calidad"]], s:["Python","pandas","ReportLab"]},
+  {repo:"rolling-forecast-12m", img:"rolling", tag:"FP&A", t:"Rolling Forecast 12M de 3 estados",
+   d:"Proyecta EERR, Balance y Flujo de Caja de forma integrada: cada supuesto mueve las tres cuentas a la vez.",
+   m:[["26 supuestos","editables, 3 escenarios"],["Cuadratura","validada en cada mes"]], s:["JavaScript","Python","HTML"]},
+  {repo:"elt-gcp-northwind", img:"elt", tag:"Ingeniería de datos", t:"Pipeline ELT en Google Cloud",
+   d:"SQL Server → BigQuery → Dataform: carga incremental por hash, data warehouse en modelo estrella, pruebas de calidad y dashboard comercial.",
+   m:[["MERGE","carga incremental por hash"],["25 pruebas","automáticas de la lógica"]], s:["Python","BigQuery","Dataform","SQL"]},
+  {repo:"etl-python-sqlserver-dashboard", img:"etl_python", tag:"Ingeniería de datos", t:"ETL con Python: de SQL Server al tablero",
+   d:"Ingesta incremental desde SQL Server con Python en un clic, repositorio local y tablero gerencial con pestañas que se actualiza con un botón.",
+   m:[["1 clic","de SQL Server al tablero"],["Incremental","solo carga lo nuevo"]], s:["Python","SQL Server","SQLite","HTML"]},
+  {repo:"forecast-sarimax-palancas", img:"sarimax", tag:"Forecasting", t:"Forecast SARIMAX y palancas de negocio",
+   d:"Mide cuánto mueve la venta cada palanca (marketing, promoción, precio) y simula el plan comercial con su probabilidad de cumplir la meta.",
+   m:[["MAPE 1,9 %","vs. 4,5 % sin palancas"],["1.000","simulaciones Monte Carlo"]], s:["Python","statsmodels"]},
+  {repo:"forecast-prophet-ventas", img:"prophet", tag:"Forecasting", t:"Forecast Prophet: de lo diario a lo mensual",
+   d:"Proyecta día a día y decide al nivel mensual: escenarios calibrados con el backtesting y probabilidad de cumplir cualquier meta.",
+   m:[["MAPE 1,5 %","en 47 meses de backtesting"],["81 %","calibración del rango P10–P90"]], s:["Python","Prophet"]},
+  {repo:"ml-decisiones-comerciales", img:"ml", tag:"Data Analytics", t:"Machine Learning para decisiones comerciales",
+   d:"Segmentación de clientes y lista priorizada de fuga para que el equipo de retención sepa a quién llamar primero.",
+   m:[["ROC-AUC 0,86","en clientes no vistos"],["10 % → 41 %","de las fugas captadas"]], s:["Python","scikit-learn"]},
+  {repo:"process-mining-compras", img:"process", tag:"Procesos · BPM", t:"Process Mining del proceso de compras",
+   d:"Reconstruye el proceso real desde el event log del ERP, encuentra dónde se espera y simula el efecto de cada mejora.",
+   m:[["10 → 7,6 días","de lead time simulado"],["4,7 %","eficiencia de flujo actual"]], s:["Python","PM4Py","SciPy"]},
+];
+document.getElementById("grilla").innerHTML = PROYECTOS.map(p => `
+  <article class="card">
+    <div class="img" style="background-image:url('assets/img/${p.img}.jpg')" role="img" aria-label="Captura de ${p.t}"><span class="tag">${p.tag}</span></div>
+    <div class="cuerpo"><h3>${p.t}</h3><p>${p.d}</p>
+      <div class="metricas">${p.m.map(([a,b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("")}</div>
+      <div class="stack">${p.s.map(x => `<span>${x}</span>`).join("")}</div>
+      <div class="acciones"><a class="demo" href="${PG}/${p.repo}/">Ver demo</a><a class="cod" href="${GH}/${p.repo}">Código</a></div>
+    </div>
+  </article>`).join("");
+</script>
+<script type="module">
+import { iniciarEscena } from "./assets/escena.js";
+const banner = new URLSearchParams(location.search).has("banner");
+if (banner) document.body.classList.add("banner");
+const canvas = document.getElementById("escena");
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = iniciarEscena(canvas, { modoBanner: banner });
+if (!esc) document.documentElement.classList.add("sin-webgl");
+else if (banner) { window.__dibujar = (t) => esc.dibujar(t); window.__listo = true; }
+else if (quieto) esc.dibujar(4);
+else {
+  let visible = true, t0 = performance.now();
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
+  const bucle = () => { if (visible && !document.hidden) esc.dibujar((performance.now() - t0) / 1000); requestAnimationFrame(bucle); };
+  requestAnimationFrame(bucle);
+}
+</script>
+</body>
+</html>
